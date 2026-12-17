@@ -8,6 +8,7 @@ string playerChoice = "";
 
 System.Random random = new System.Random();
 int cardValue = 0;
+int credits = 0;
 bool gameOver = false;
 
 
@@ -19,6 +20,9 @@ Console.WriteLine("Para terminar el juego, escribe 'n' cuando se te pregunte si 
 Console.WriteLine("Ingrese su nombre:");
 playerName = Console.ReadLine();
 Console.WriteLine($"Hola, {playerName}!");
+
+Console.WriteLine($"{playerName}, ¿cuántas vidas deseas jugar?");
+credits = int.Parse(Console.ReadLine());
 
 do
 {
@@ -49,20 +53,51 @@ do
                 gameOver = true;
             }
 
+            if (playerScore == 21 && dealerScore == 21)
+            {
+                Console.WriteLine($"¡Empate! Ambos jugadores han alcanzado 21.");
+                gameOver = true;
+            }
+            else if (playerScore == 21)
+            {
+                Console.WriteLine($"{playerName} ha alcanzado 21. ¡{playerName} gana!");
+                gameOver = true;
+            }
+            else if (dealerScore == 21)
+            {
+                Console.WriteLine($"{DealerName} ha alcanzado 21. ¡{DealerName} gana!");
+                gameOver = true;
+            }
+
             if (gameOver)
             {
-                Console.WriteLine("El juego ha terminado. ¿Desea jugar de nuevo?");
-                if (Console.ReadLine().ToLower() == "s")
+                credits--;
+                Console.WriteLine($"Te quedan {credits} vidas.");
+                if (credits <= 0)
+                {
+                    Console.WriteLine("El juego ha terminado. ¿Desea jugar de nuevo?");
+                    if (Console.ReadLine().ToLower() == "s")
+                    {
+                        Console.WriteLine($"{playerName}, ¿cuántas vidas deseas jugar?");
+                        credits = int.Parse(Console.ReadLine());
+
+                        playerScore = 0;
+                        dealerScore = 0;
+                        gameOver = false;
+                        Console.WriteLine("El juego ha sido reiniciado.");
+                    }
+                    else
+                    {
+                        Console.WriteLine($"Gracias por jugar, {playerName}! ¡Hasta la próxima!");
+                        return;
+                    }
+                }
+                else
                 {
                     playerScore = 0;
                     dealerScore = 0;
                     gameOver = false;
                     Console.WriteLine("El juego ha sido reiniciado.");
-                }
-                else
-                {
-                    Console.WriteLine($"Gracias por jugar, {playerName}! ¡Hasta la próxima!");
-                    return;
                 }
             }
             break;
