@@ -7,6 +7,8 @@ const string DealerName = "Dealer";
 string playerChoice = "";
 
 System.Random random = new System.Random();
+int cardValue = 0;
+bool gameOver = false;
 
 
 Console.WriteLine("Bienvenido al 21 del C A S I N O");
@@ -27,6 +29,42 @@ do
     {
         case "s":
             // Lógica para tomar una carta
+            cardValue = random.Next(1, 12); // Genera un valor aleatorio entre 1 y 11
+            playerScore += cardValue;
+            Console.WriteLine($"{playerName} ha tomado una carta con valor {cardValue}. Su puntaje actual es {playerScore}.");
+
+            if (playerScore > 21)
+            {
+                Console.WriteLine($"{playerName} se ha pasado de 21 con un puntaje de {playerScore}. ¡{DealerName} gana!");
+                gameOver = true;
+            }
+
+            cardValue = random.Next(1, 12); // Genera un valor aleatorio entre 1 y 11
+            dealerScore += cardValue;
+            Console.WriteLine($"{DealerName} ha tomado una carta con valor {cardValue}. Su puntaje actual es {dealerScore}.");
+
+            if (dealerScore > 21)
+            {
+                Console.WriteLine($"{DealerName} se ha pasado de 21 con un puntaje de {dealerScore}. ¡{playerName} gana!");
+                gameOver = true;
+            }
+
+            if (gameOver)
+            {
+                Console.WriteLine("El juego ha terminado. ¿Desea jugar de nuevo?");
+                if (Console.ReadLine().ToLower() == "s")
+                {
+                    playerScore = 0;
+                    dealerScore = 0;
+                    gameOver = false;
+                    Console.WriteLine("El juego ha sido reiniciado.");
+                }
+                else
+                {
+                    Console.WriteLine($"Gracias por jugar, {playerName}! ¡Hasta la próxima!");
+                    return;
+                }
+            }
             break;
         case "n":
             // Lógica para plantarse
